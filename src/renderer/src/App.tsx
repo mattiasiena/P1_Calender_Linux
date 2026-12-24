@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { toText } from '../../shared/dates.ts'
+import { developer } from '../../shared/developer'
 import type { Item, ItemDraft } from '../../shared/item'
 import { Calendar } from './Calendar'
 import { Home } from './Home'
@@ -85,6 +86,12 @@ export function App() {
         )}
         {items && page === 'calendar' && <Calendar items={items} onEdit={setDraft} onMove={move} />}
       </main>
+      <footer className="credits">
+        Sviluppato da {developer.name} ·{' '}
+        <a href={developer.url} target="_blank" rel="noreferrer">
+          {developer.url.replace('https://', '')}
+        </a>
+      </footer>
       {draft && (
         <ItemDialog
           draft={draft}
@@ -103,6 +110,7 @@ function newDraft(now: Date): ItemDraft {
   start.setHours(now.getHours() + 1, 0)
   return {
     title: '',
+    description: '',
     kind: 'event',
     category: 'other',
     start: toText(start, false),

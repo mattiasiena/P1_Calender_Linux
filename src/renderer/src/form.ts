@@ -4,6 +4,7 @@ import type { ItemDraft } from '../../shared/item'
 /** I campi della finestra di modifica. Qui la data di fine è compresa, come la legge una persona. */
 export interface Form {
   title: string
+  description: string
   kind: ItemDraft['kind']
   category: ItemDraft['category']
   allDay: boolean
@@ -33,6 +34,7 @@ export function toForm(draft: ItemDraft): Form {
 
   return {
     title: draft.title,
+    description: draft.description,
     kind: draft.kind,
     category: draft.category,
     allDay,
@@ -75,6 +77,7 @@ export function toDraft(form: Form, id?: number): ItemDraft {
   return {
     id,
     title: form.title.trim(),
+    description: form.description.trim(),
     kind: form.kind,
     category: form.category,
     start: form.allDay ? form.startDay : `${form.startDay}T${form.startTime}`,

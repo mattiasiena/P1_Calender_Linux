@@ -4,6 +4,8 @@ import type { Category } from './categories'
 export interface Item {
   id: number
   title: string
+  /** Testo libero, anche su più righe; vuoto se non c'è. */
+  description: string
   kind: 'event' | 'deadline'
   category: Category
   /** Ora locale: `YYYY-MM-DD` se dura tutto il giorno, altrimenti `YYYY-MM-DDTHH:mm`. */

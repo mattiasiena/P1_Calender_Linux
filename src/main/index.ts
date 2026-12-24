@@ -1,6 +1,7 @@
 import { join } from 'node:path'
-import { app, BrowserWindow, ipcMain, Menu, nativeTheme, Tray } from 'electron'
+import { app, BrowserWindow, ipcMain, Menu, nativeTheme, shell, Tray } from 'electron'
 import icon from '../../resources/icon.ico?asset'
+import { developer } from '../shared/developer'
 import type { ItemDraft } from '../shared/item'
 import { deleteItem, listItems, saveItem } from './database'
 import { startReminders } from './reminders'
@@ -31,8 +32,11 @@ function createWindow(): void {
   // Mostra la finestra solo quando è pronta, per evitare il lampo bianco iniziale.
   window.once('ready-to-show', () => window.show())
 
-  // L'app è locale: nessuna pagina deve poter aprire altre finestre.
-  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  // L'app è locale: non apre altre finestre, e nel browser solo il profilo dello sviluppatore.
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === developer.url) void shell.openExternal(url)
+    return { action: 'deny' }
+  })
 
   // In sviluppo carica dal server di Vite (hot reload), altrimenti dai file compilati.
   const devUrl = process.env['ELECTRON_RENDERER_URL']

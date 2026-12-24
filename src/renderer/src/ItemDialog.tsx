@@ -55,6 +55,15 @@ export function ItemDialog({ draft, onSave, onDelete, onClose }: ItemDialogProps
         </label>
 
         <label className="field">
+          Descrizione (facoltativa)
+          <textarea
+            rows={3}
+            value={form.description}
+            onChange={(e) => change({ description: e.target.value })}
+          />
+        </label>
+
+        <label className="field">
           Tipologia
           <select
             className="category"

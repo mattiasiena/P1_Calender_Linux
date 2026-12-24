@@ -18,7 +18,8 @@ const migrations = [
    )`,
   `ALTER TABLE items ADD COLUMN reminder INTEGER;
    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
-  `ALTER TABLE items ADD COLUMN category TEXT NOT NULL DEFAULT 'other'`
+  `ALTER TABLE items ADD COLUMN category TEXT NOT NULL DEFAULT 'other'`,
+  `ALTER TABLE items ADD COLUMN description TEXT NOT NULL DEFAULT ''`
 ]
 
 let database: DatabaseSync | undefined
@@ -46,24 +47,27 @@ function migrate(db: DatabaseSync): void {
 
 export function listItems(): Item[] {
   const rows = open()
-    .prepare('SELECT id, title, kind, category, start, end, important, reminder FROM items')
+    .prepare(
+      'SELECT id, title, description, kind, category, start, end, important, reminder FROM items'
+    )
     .all()
   return rows.map((row) => ({ ...row, important: row['important'] === 1 }) as Item)
 }
 
 /** Senza `id` crea un impegno nuovo, altrimenti aggiorna quello esistente. */
 export function saveItem(draft: ItemDraft): void {
-  const { id, title, kind, category, start, end, important, reminder } = draft
+  const { id, title, description, kind, category, start, end, important, reminder } = draft
   open()
     .prepare(
-      `INSERT INTO items (id, title, kind, category, start, end, important, reminder)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO items (id, title, description, kind, category, start, end, important, reminder)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET
-         title = excluded.title, kind = excluded.kind, category = excluded.category,
+         title = excluded.title, description = excluded.description,
+         kind = excluded.kind, category = excluded.category,
          start = excluded.start, end = excluded.end, important = excluded.important,
          reminder = excluded.reminder`
     )
-    .run(id ?? null, title, kind, category, start, end, Number(important), reminder)
+    .run(id ?? null, title, description, kind, category, start, end, Number(important), reminder)
 }
 
 export function deleteItem(id: number): void {

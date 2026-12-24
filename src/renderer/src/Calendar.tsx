@@ -57,6 +57,7 @@ export function Calendar({ items, onEdit, onMove }: CalendarProps) {
   function create({ start, end, allDay }: DateSelectInfo) {
     onEdit({
       title: '',
+      description: '',
       kind: 'event',
       category: 'other',
       start: toText(start, allDay),
@@ -84,6 +85,7 @@ export function Calendar({ items, onEdit, onMove }: CalendarProps) {
       views={views}
       headerToolbar={headerToolbar}
       height="100%"
+      tableClass="calendar-table"
       tableHeaderClass="calendar-header"
       nowIndicator
       timedText="Con orario"

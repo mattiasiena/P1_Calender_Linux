@@ -6,7 +6,7 @@ import type { Item } from '../src/shared/item.ts'
 const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute)
 
 function item(start: string, reminder: number | null, extra: Partial<Item> = {}): Item {
-  return { id: 1, title: 'x', kind: 'event', category: 'other', start, end: null, important: false, reminder, ...extra }
+  return { id: 1, title: 'x', description: '', kind: 'event', category: 'other', start, end: null, important: false, reminder, ...extra }
 }
 
 const isDue = (i: Item, since: Date, now: Date) => dueReminders([i], since, now).length === 1

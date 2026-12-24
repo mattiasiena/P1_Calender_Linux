@@ -4,7 +4,7 @@ import { findError, moveStart, toDraft, toForm } from '../src/renderer/src/form.
 import type { ItemDraft } from '../src/shared/item.ts'
 
 function draft(start: string, end: string | null, extra: Partial<ItemDraft> = {}): ItemDraft {
-  return { id: 7, title: 'Prova', kind: 'event', category: 'movie', start, end, important: false, reminder: 15, ...extra }
+  return { id: 7, title: 'Prova', description: 'Prima riga\nSeconda riga', kind: 'event', category: 'movie', start, end, important: false, reminder: 15, ...extra }
 }
 
 test('aprire e salvare senza modifiche non cambia l’impegno', () => {

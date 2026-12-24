@@ -7,7 +7,7 @@ import type { Item } from '../src/shared/item.ts'
 const now = new Date(2026, 11, 24, 18, 30)
 
 function item(title: string, start: string, extra: Partial<Item> = {}): Item {
-  return { id: 0, title, kind: 'event', category: 'other', start, end: null, important: false, reminder: null, ...extra }
+  return { id: 0, title, description: '', kind: 'event', category: 'other', start, end: null, important: false, reminder: null, ...extra }
 }
 
 const titles = (items: Item[]) => items.map((i) => i.title)

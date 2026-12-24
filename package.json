@@ -1,7 +1,7 @@
 {
   "name": "p1-calender",
   "productName": "Calendario",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Calendario personale desktop con eventi, promemoria e attività",
   "author": "Calendario",
   "private": true,

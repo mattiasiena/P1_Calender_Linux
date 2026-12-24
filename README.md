@@ -13,6 +13,7 @@ Electron + TypeScript + React + FullCalendar.
 | `npm test`          | Esegue i test (`tests/`)                                  |
 | `npm run build`     | Controlla i tipi e compila in `out/`                      |
 | `npm start`         | Avvia la versione compilata in `out/`                     |
+| `npm run dist`      | Crea l'installer per Windows in `dist/`                   |
 
 ## Struttura
 
@@ -29,6 +30,19 @@ Le tipologie (festa, bolletta, film…) e i loro colori si cambiano in `src/shar
 Chiudendo la finestra il programma resta attivo nella tray per mostrare i promemoria:
 per uscire, clic destro sull'icona e poi "Esci".
 
+## Installer
+
+`npm run dist` crea `dist/Calendario-Setup-<versione>.exe`, per Windows 10 e 11 a 64 bit: basta
+copiare quel file sull'altro computer e aprirlo. Non servono Node.js né permessi di amministratore.
+
+- L'installer non è firmato, quindi Windows può mostrare "PC protetto da Windows": si prosegue
+  con "Ulteriori informazioni" e poi "Esegui comunque".
+- Per aggiornare si alza `version` in `package.json`, si ricrea l'installer e lo si apre sopra
+  la versione installata. Gli impegni restano, anche disinstallando.
+- Ogni computer ha i propri impegni: non c'è sincronizzazione.
+- La versione installata e quella di sviluppo usano gli stessi impegni e non si aprono insieme:
+  prima di passare dall'una all'altra, "Esci" dall'icona nella tray.
+
 ## Prossimi passi
 
 - [x] Home: impegni di oggi e domani, scadenze in arrivo
@@ -36,4 +50,4 @@ per uscire, clic destro sull'icona e poi "Esci".
 - [x] Promemoria: notifiche di Windows, app attiva nella tray
 - [x] Tipologie con colori e promemoria personalizzabile
 - [ ] Attività: lista di cose da fare con scadenza facoltativa
-- [ ] Installer `.exe`
+- [x] Installer `.exe`

@@ -5,6 +5,11 @@ import type { ItemDraft } from '../shared/item'
 import { deleteItem, listItems, saveItem } from './database'
 import { startReminders } from './reminders'
 
+// Lo stesso di appId in electron-builder.yml: Windows lo usa per dare alle notifiche il nome e
+// l'icona dell'app installata. In sviluppo l'app installata non c'è e resta quello di Electron.
+const APP_ID = 'it.calendario.app'
+if (app.isPackaged) app.setAppUserModelId(APP_ID)
+
 // Barra del titolo scura, in tinta con l'interfaccia.
 nativeTheme.themeSource = 'dark'
 

@@ -1,0 +1,25 @@
+# Installer per Windows 10 e 11: `npm run dist` lo crea in dist/.
+
+# Identifica l'app per Windows (notifiche, aggiornamenti). Non va più cambiato dopo la prima
+# distribuzione. È lo stesso di APP_ID in src/main/index.ts.
+appId: it.calendario.app
+
+# Le librerie sono già incluse in out/ da Vite: node_modules non serve.
+files:
+  - out/**
+  - resources/icon.ico
+electronLanguages: [it, en-US]
+
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch: x64
+
+# Si installa per l'utente corrente, senza chiedere i permessi di amministratore.
+# Disinstallando, gli impegni in %APPDATA%\Calendario restano.
+nsis:
+  artifactName: Calendario-Setup-${version}.${ext}
+  differentialPackage: false
+
+publish: null

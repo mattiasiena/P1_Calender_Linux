@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, ipcMain, Menu, nativeTheme, shell, Tray } from 'electron'
-import icon from '../../resources/icon.ico?asset'
+import windowsIcon from '../../resources/icon.ico?asset'
+import linuxIcon from '../../resources/icon.png?asset'
 import { developer } from '../shared/developer'
 import type { ItemDraft } from '../shared/item'
 import { deleteItem, listItems, saveItem } from './database'
@@ -10,6 +11,9 @@ import { startReminders } from './reminders'
 // l'icona dell'app installata. In sviluppo l'app installata non c'è e resta quello di Electron.
 const APP_ID = 'it.calendario.app'
 if (app.isPackaged) app.setAppUserModelId(APP_ID)
+
+// Il formato .ico, che contiene l'icona in varie misure, funziona solo su Windows.
+const icon = process.platform === 'win32' ? windowsIcon : linuxIcon
 
 // Barra del titolo scura, in tinta con l'interfaccia.
 nativeTheme.themeSource = 'dark'

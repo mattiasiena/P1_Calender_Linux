@@ -1,4 +1,5 @@
-# Installer per Windows 10 e 11: `npm run dist` lo crea in dist/.
+# Programmi da distribuire, creati in dist/: `npm run dist` per Windows 10 e 11 e, da un computer
+# Linux, `npm run dist:linux` per Linux.
 
 # Identifica l'app per Windows (notifiche, aggiornamenti). Non va più cambiato dopo la prima
 # distribuzione. È lo stesso di APP_ID in src/main/index.ts.
@@ -7,7 +8,7 @@ appId: it.calendario.app
 # Le librerie sono già incluse in out/ da Vite: node_modules non serve.
 files:
   - out/**
-  - resources/icon.ico
+  - resources/icon.*
 electronLanguages: [it, en-US]
 
 win:
@@ -21,5 +22,23 @@ win:
 nsis:
   artifactName: Calendario-Setup-${version}.${ext}
   differentialPackage: false
+
+# deb per Ubuntu, Debian e Mint; AppImage, un unico file eseguibile, per le altre distribuzioni.
+linux:
+  executableName: calendario
+  syncDesktopName: true # collega le finestre all'icona del menu, con desktopName di package.json
+  icon: resources/icon.png
+  category: Office;Calendar
+  maintainer: mattiasiena <mattiasiena@users.noreply.github.com>
+  artifactName: Calendario-${version}-linux-${arch}.${ext}
+  target:
+    - target: deb
+      arch: x64
+    - target: AppImage
+      arch: x64
+
+# Questa versione dell'AppImage si apre anche dove manca libfuse2, come su Ubuntu recente.
+toolsets:
+  appimage: 1.0.3
 
 publish: null

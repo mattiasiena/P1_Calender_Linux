@@ -14,6 +14,7 @@ Electron + TypeScript + React + FullCalendar.
 | `npm run build`     | Controlla i tipi e compila in `out/`                      |
 | `npm start`         | Avvia la versione compilata in `out/`                     |
 | `npm run dist`      | Crea l'installer per Windows in `dist/`                   |
+| `npm run dist:linux` | Crea i pacchetti per Linux in `dist/`, da un PC Linux    |
 
 ## Struttura
 
@@ -23,14 +24,15 @@ Electron + TypeScript + React + FullCalendar.
   finestra di modifica (`ItemDialog.tsx`)
 - `src/shared` – tipi comuni alle tre parti
 
-Gli impegni sono salvati in `%APPDATA%\Calendario\calendario.db`.
+Gli impegni sono salvati in `%APPDATA%\Calendario\calendario.db` su Windows e in
+`~/.config/Calendario/calendario.db` su Linux.
 
 Le tipologie (festa, bolletta, film…) e i loro colori si cambiano in `src/shared/categories.ts`.
 
 Chiudendo la finestra il programma resta attivo nella tray per mostrare i promemoria:
 per uscire, clic destro sull'icona e poi "Esci".
 
-## Installer
+## Installer per Windows
 
 `npm run dist` crea `dist/Calendario-Setup-<versione>.exe`, per Windows 10 e 11 a 64 bit: basta
 copiare quel file sull'altro computer e aprirlo. Non servono Node.js né permessi di amministratore.
@@ -42,6 +44,20 @@ copiare quel file sull'altro computer e aprirlo. Non servono Node.js né permess
 - Ogni computer ha i propri impegni: non c'è sincronizzazione.
 - La versione installata e quella di sviluppo usano gli stessi impegni e non si aprono insieme:
   prima di passare dall'una all'altra, "Esci" dall'icona nella tray.
+
+## Pacchetti per Linux
+
+A ogni push GitHub crea i pacchetti a 64 bit, li installa e li apre su Ubuntu 22.04 e 24.04
+(`.github/workflows/linux.yml`). Si scaricano dalla scheda Actions del repository.
+
+- `Calendario-<versione>-linux-amd64.deb` per Ubuntu, Debian e Mint:
+  `sudo apt install ./Calendario-<versione>-linux-amd64.deb`
+- `Calendario-<versione>-linux-x86_64.AppImage` per le altre distribuzioni: si rende eseguibile con
+  `chmod +x` e si apre, senza installare nulla.
+
+Alcuni desktop, come GNOME senza l'estensione AppIndicator, non mostrano le icone nella tray. Chiusa
+la finestra il programma resta comunque attivo: per riaprirla basta avviarlo di nuovo, e per uscire
+si preme Ctrl+Q con la finestra aperta.
 
 ## Prossimi passi
 

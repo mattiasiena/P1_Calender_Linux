@@ -1,0 +1,66 @@
+# Crea i pacchetti per Linux e controlla che si installino e si aprano. I pacchetti si scaricano
+# dalla pagina dell'esecuzione, nella scheda Actions del repository.
+name: Linux
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  pacchetti:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:linux
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+          if-no-files-found: error
+
+  prova:
+    needs: pacchetti
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux
+      - name: Installa il deb
+        run: sudo apt-get update -q && sudo apt-get install -qy xvfb ./*.deb
+      - name: Apre il programma installato e l'AppImage
+        run: |
+          chmod +x ./*.AppImage
+          for app in calendario ./*.AppImage; do
+            profilo=$(mktemp -d)
+            xvfb-run -a "$app" --user-data-dir="$profilo" --remote-debugging-port=9222 > "$profilo.log" 2>&1 &
+            aperto=
+            for _ in $(seq 30); do
+              sleep 1
+              if curl -s http://127.0.0.1:9222/json | grep -q '"title": "Calendario"' && [ -s "$profilo/calendario.db" ]; then
+                aperto=1
+                break
+              fi
+            done
+            cat "$profilo.log"
+            [ "$aperto" ] || { echo "$app non si apre"; exit 1; }
+            echo "$app si apre"
+            pkill -f -- "--user-data-dir=$profilo"
+            sleep 2
+          done

@@ -4,7 +4,7 @@
   "version": "1.1.2",
   "description": "Calendario personale desktop con eventi, promemoria e attività",
   "author": "Calendario",
-  "homepage": "https://github.com/mattiasiena/P1_calender",
+  "homepage": "https://github.com/mattiasiena/P1_Calender_Linux",
   "desktopName": "calendario.desktop",
   "private": true,
   "main": "./out/main/index.js",

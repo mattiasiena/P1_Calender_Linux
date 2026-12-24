@@ -1,7 +1,7 @@
 # Calendario per Linux
 
-App desktop per gestire eventi, promemoria e attività personali. Questa è la versione per Linux, nel
-ramo `linux`; quella per Windows 10 e 11 è nel ramo `main`.
+App desktop per gestire eventi, promemoria e attività personali. Questa è la versione per Linux;
+quella per Windows 10 e 11 è in [P1_calender](https://github.com/mattiasiena/P1_calender).
 
 Electron + TypeScript + React + FullCalendar.
 
@@ -34,8 +34,9 @@ per uscire, clic destro sull'icona e poi "Esci".
 
 ## Pacchetti
 
-A ogni push nel ramo `linux` GitHub crea i pacchetti a 64 bit, li installa e li apre su Ubuntu 22.04
-e 24.04 (`.github/workflows/linux.yml`). Si scaricano dalla scheda Actions del repository.
+I pacchetti, a 64 bit, si scaricano dalla
+[pagina delle versioni](https://github.com/mattiasiena/P1_Calender_Linux/releases/latest). A ogni push GitHub
+li ricrea, li installa e li apre su Ubuntu 22.04 e 24.04 (`.github/workflows/linux.yml`).
 
 - `Calendario-<versione>-linux-amd64.deb` per Ubuntu, Debian e Mint:
   `sudo apt install ./Calendario-<versione>-linux-amd64.deb`

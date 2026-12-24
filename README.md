@@ -53,7 +53,7 @@ A ogni push GitHub crea i pacchetti a 64 bit, li installa e li apre su Ubuntu 22
 - `Calendario-<versione>-linux-amd64.deb` per Ubuntu, Debian e Mint:
   `sudo apt install ./Calendario-<versione>-linux-amd64.deb`
 - `Calendario-<versione>-linux-x86_64.AppImage` per le altre distribuzioni: si rende eseguibile con
-  `chmod +x` e si apre, senza installare nulla.
+  `chmod +x` e si apre, senza installare nulla. Serve FUSE, già presente in quasi tutti i desktop.
 
 Alcuni desktop, come GNOME senza l'estensione AppIndicator, non mostrano le icone nella tray. Chiusa
 la finestra il programma resta comunque attivo: per riaprirla basta avviarlo di nuovo, e per uscire

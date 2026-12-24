@@ -33,8 +33,9 @@ function createWindow(): void {
     }
   })
 
-  // Mostra la finestra solo quando è pronta, per evitare il lampo bianco iniziale.
-  window.once('ready-to-show', () => window.show())
+  // Mostra la finestra solo a pagina caricata, per evitare il lampo bianco iniziale. L'evento
+  // 'ready-to-show' non va bene: su Linux con Wayland non arriva finché la finestra è nascosta.
+  window.webContents.once('did-finish-load', () => window.show())
 
   // L'app è locale: non apre altre finestre, e nel browser solo il profilo dello sviluppatore.
   window.webContents.setWindowOpenHandler(({ url }) => {

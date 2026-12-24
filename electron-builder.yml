@@ -1,27 +1,12 @@
-# Programmi da distribuire, creati in dist/: `npm run dist` per Windows 10 e 11 e, da un computer
-# Linux, `npm run dist:linux` per Linux.
+# Pacchetti per Linux, creati in dist/ con `npm run dist` da un computer Linux.
 
-# Identifica l'app per Windows (notifiche, aggiornamenti). Non va più cambiato dopo la prima
-# distribuzione. È lo stesso di APP_ID in src/main/index.ts.
 appId: it.calendario.app
 
 # Le librerie sono già incluse in out/ da Vite: node_modules non serve.
 files:
   - out/**
-  - resources/icon.*
+  - resources/icon.png
 electronLanguages: [it, en-US]
-
-win:
-  icon: resources/icon.ico
-  target:
-    - target: nsis
-      arch: x64
-
-# Si installa per l'utente corrente, senza chiedere i permessi di amministratore.
-# Disinstallando, gli impegni in %APPDATA%\Calendario restano.
-nsis:
-  artifactName: Calendario-Setup-${version}.${ext}
-  differentialPackage: false
 
 # deb per Ubuntu, Debian e Mint; AppImage, un unico file eseguibile, per le altre distribuzioni.
 linux:

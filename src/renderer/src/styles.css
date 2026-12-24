@@ -156,7 +156,7 @@ dialog footer {
   font: inherit;
 }
 
-/* Menu disegnati dalla pagina e non da Windows, per poter colorare le voci. */
+/* Menu disegnati dalla pagina e non dal sistema, per poter colorare le voci. */
 .field select,
 .field ::picker(select) {
   appearance: base-select;

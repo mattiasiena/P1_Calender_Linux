@@ -1,7 +1,7 @@
 {
   "name": "p1-calender",
   "productName": "Calendario",
-  "version": "0.1.1",
+  "version": "1.1.2",
   "description": "Calendario personale desktop con eventi, promemoria e attività",
   "author": "Calendario",
   "homepage": "https://github.com/mattiasiena/P1_calender",
@@ -13,8 +13,7 @@
     "dev": "electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
     "start": "electron-vite preview",
-    "dist": "npm run build && electron-builder --win --publish never",
-    "dist:linux": "npm run build && electron-builder --linux --publish never",
+    "dist": "npm run build && electron-builder --linux --publish never",
     "typecheck": "tsc -b",
     "test": "node --test \"tests/*.test.ts\""
   },

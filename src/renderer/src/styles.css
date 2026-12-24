@@ -1,0 +1,305 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app-background);
+  color: var(--app-foreground);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav .nav-new {
+  margin-left: auto;
+}
+
+.error {
+  margin: 0;
+  color: var(--app-deadline);
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.button {
+  padding: 8px 16px;
+  border: 1px solid var(--fc-classic-button-border);
+  border-radius: 4px;
+  background: var(--fc-classic-button);
+  color: var(--fc-classic-button-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover,
+.button-primary,
+.button[aria-current='page'] {
+  border-color: var(--fc-classic-button-strong-border);
+  background: var(--fc-classic-button-strong);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-danger {
+  margin-right: auto;
+  border-color: var(--app-deadline);
+  color: var(--app-deadline);
+}
+
+.button-danger:hover {
+  border-color: var(--app-deadline);
+  background: var(--app-deadline);
+  color: var(--app-background);
+}
+
+dialog {
+  width: 420px;
+  padding: 20px;
+  border: 1px solid var(--app-accent);
+  border-radius: 6px;
+  background: var(--fc-classic-background);
+  color: var(--app-foreground);
+}
+
+dialog::backdrop {
+  background: #0008;
+}
+
+dialog form {
+  display: grid;
+  gap: 16px;
+}
+
+dialog h2 {
+  margin: 0;
+  color: var(--app-accent);
+  font-size: 18px;
+}
+
+dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.options,
+.date-time {
+  display: flex;
+  gap: 16px;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field input,
+.field select {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--fc-classic-button-border);
+  border-radius: 4px;
+  background: var(--app-background);
+  color: inherit;
+  font: inherit;
+}
+
+/* Menu disegnati dalla pagina e non da Windows, per poter colorare le voci. */
+.field select,
+.field ::picker(select) {
+  appearance: base-select;
+}
+
+.field ::picker(select) {
+  margin-top: 4px;
+  padding: 4px;
+  border: 1px solid var(--fc-classic-button-border);
+  border-radius: 4px;
+  background: var(--app-background);
+  color: inherit;
+}
+
+option {
+  padding: 6px 8px;
+}
+
+option:hover,
+option:focus-visible {
+  outline: none;
+  background: var(--fc-classic-button-strong);
+}
+
+.field .category,
+.category option {
+  border-left: 8px solid;
+}
+
+.category option {
+  margin: 2px 0;
+}
+
+.reminder-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminder-custom span {
+  white-space: nowrap;
+}
+
+.reminder-custom input,
+.reminder-custom select {
+  min-width: 0;
+}
+
+input {
+  accent-color: var(--fc-classic-primary);
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--app-accent);
+}
+
+.home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.home-header,
+.card:last-child {
+  grid-column: 1 / -1;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.home-header h1::first-letter {
+  text-transform: uppercase;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--app-accent);
+  border-radius: 6px;
+  background: var(--fc-classic-background);
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  color: var(--app-accent);
+  font-size: 18px;
+}
+
+.card h2 small,
+.muted,
+.item-detail {
+  color: var(--fc-classic-muted-foreground);
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card ul + p {
+  margin-top: 12px;
+}
+
+.card li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 4px solid;
+  border-radius: 4px;
+  background: var(--app-header);
+}
+
+.item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-detail {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--app-accent);
+  color: var(--app-background);
+  font-size: 12px;
+}
+
+.badge-deadline {
+  background: var(--app-deadline);
+}
+
+.calendar-header {
+  background: var(--app-header);
+}
+
+/* Nella vista Giorno c'è una sola colonna: evidenziare "oggi" colorerebbe tutto lo schermo. */
+.day-view {
+  --fc-classic-today: transparent;
+}

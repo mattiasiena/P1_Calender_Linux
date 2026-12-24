@@ -1,0 +1,81 @@
+import { join } from 'node:path'
+import { app, BrowserWindow, ipcMain, Menu, nativeTheme, Tray } from 'electron'
+import icon from '../../resources/icon.ico?asset'
+import type { ItemDraft } from '../shared/item'
+import { deleteItem, listItems, saveItem } from './database'
+import { startReminders } from './reminders'
+
+// Barra del titolo scura, in tinta con l'interfaccia.
+nativeTheme.themeSource = 'dark'
+
+function createWindow(): void {
+  const window = new BrowserWindow({
+    width: 1200,
+    height: 800,
+    minWidth: 800,
+    minHeight: 600,
+    show: false,
+    autoHideMenuBar: true,
+    icon,
+    backgroundColor: '#0b1426', // come --app-background in palette.css
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js')
+    }
+  })
+
+  // Mostra la finestra solo quando è pronta, per evitare il lampo bianco iniziale.
+  window.once('ready-to-show', () => window.show())
+
+  // L'app è locale: nessuna pagina deve poter aprire altre finestre.
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+
+  // In sviluppo carica dal server di Vite (hot reload), altrimenti dai file compilati.
+  const devUrl = process.env['ELECTRON_RENDERER_URL']
+  if (!app.isPackaged && devUrl) {
+    void window.loadURL(devUrl)
+  } else {
+    void window.loadFile(join(__dirname, '../renderer/index.html'))
+  }
+}
+
+ipcMain.handle('items:list', listItems)
+ipcMain.handle('items:save', (_event, draft: ItemDraft) => saveItem(draft))
+ipcMain.handle('items:delete', (_event, id: number) => deleteItem(id))
+
+function showWindow(): void {
+  const [window] = BrowserWindow.getAllWindows()
+  if (!window) return createWindow()
+  if (window.isMinimized()) window.restore()
+  window.show()
+  window.focus()
+}
+
+// Senza riferimento il garbage collector eliminerebbe l'icona.
+let tray: Tray | undefined
+
+function createTray(): void {
+  tray = new Tray(icon)
+  tray.setToolTip('Calendario')
+  tray.on('click', showWindow)
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: 'Apri', click: showWindow },
+      { type: 'separator' },
+      { label: 'Esci', click: () => app.quit() }
+    ])
+  )
+}
+
+// Una sola copia alla volta: due copie manderebbero ogni promemoria due volte.
+if (app.requestSingleInstanceLock()) {
+  app.on('second-instance', showWindow)
+  // Chiusa la finestra il programma resta attivo per i promemoria: si esce dall'icona nella tray.
+  app.on('window-all-closed', () => {})
+  void app.whenReady().then(() => {
+    createTray()
+    startReminders(showWindow)
+    createWindow()
+  })
+} else {
+  app.quit()
+}

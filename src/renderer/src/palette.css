@@ -1,0 +1,48 @@
+/* Colori dell'app. Le variabili --fc-classic-* sono quelle lette dal tema di FullCalendar. */
+:root {
+  color-scheme: dark;
+  scrollbar-color: var(--fc-classic-button-border) var(--app-header);
+
+  --app-background: #0b1426;
+  --app-foreground: #e6edfa;
+  --app-header: #1c2c4f;
+  --app-accent: #fde68a;
+  --app-deadline: #fda4af;
+
+  /* pulsanti */
+  --fc-classic-button: #1c2c4f;
+  --fc-classic-button-border: #6d85b7;
+  --fc-classic-button-strong: #2563eb;
+  --fc-classic-button-strong-border: #6ea8fe;
+  --fc-classic-button-outline: #6ea8fe80;
+  --fc-classic-button-foreground: #ffffff;
+
+  /* colore principale */
+  --fc-classic-primary: #6ea8fe;
+  --fc-classic-primary-foreground: #0b1426;
+
+  /* contenuto del calendario */
+  --fc-classic-event: var(--fc-classic-primary);
+  --fc-classic-event-contrast: var(--fc-classic-primary-foreground);
+  --fc-classic-background-event: #34d399;
+  --fc-classic-background-event-opacity: 20%;
+  --fc-classic-background-event-foreground-opacity: 80%;
+  --fc-classic-highlight: #6ea8fe40;
+  --fc-classic-today: #2563eb59;
+  --fc-classic-now: #ff7b7b;
+
+  /* sfondi */
+  --fc-classic-background: #121e38;
+  --fc-classic-faint: #ffffff0d;
+  --fc-classic-muted: #ffffff1a;
+  --fc-classic-strong: #ffffff2e;
+
+  /* testi */
+  --fc-classic-foreground: var(--app-foreground);
+  --fc-classic-faint-foreground: #8a9bbd;
+  --fc-classic-muted-foreground: #a9b8d6;
+
+  /* griglia */
+  --fc-classic-border: var(--app-accent);
+  --fc-classic-strong-border: #a9b8d6;
+}
